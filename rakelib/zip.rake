@@ -24,7 +24,7 @@ namespace :zip do
       end
     end
 
-    generate_metadata_for_single_dir signing_dir, "*.zip", :generic, { architecture: 'all', jre: { included: false } }
+    generate_metadata_for_single_dir signing_dir, "*.zip", :generic, unsuffixed_architecture: 'all'
   end
 
   desc "upload the zip binaries, after signing the binaries"

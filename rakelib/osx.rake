@@ -27,7 +27,8 @@ namespace :osx do
 
     rm_rf 'tmp'
 
-    generate_metadata_for_single_dir signing_dir, '*.zip', :osx, { architecture: 'x64', jre: { included: true } }
+    # x64 is no longer built, but was historically unsuffixed. Retain the `-aarch64` suffix for consistency with older releases.
+    generate_metadata_for_single_dir signing_dir, '*.zip', :osx, unsuffixed_architecture: 'x64'
   end
 
   desc "upload the osx binaries, after signing the binaries"

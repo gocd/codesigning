@@ -52,7 +52,7 @@ namespace :deb do
 
     sh('sudo rm /etc/gnupg/gpg.conf')
 
-    generate_metadata_for_single_dir signing_dir, '*.deb', :deb, { architecture: 'all', jre: { included: false } }
+    generate_metadata_for_single_dir signing_dir, '*.deb', :deb, unsuffixed_architecture: 'all'
   end
 
   desc "upload the deb binaries, after signing the binaries"

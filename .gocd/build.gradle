@@ -8,7 +8,7 @@ repositories {
 
 dependencies {
   compileOnly 'org.apache.groovy:groovy:6.0.0'
-  compileOnly 'cd.go.groovydsl:dsl:3.1.2-959'
+  compileOnly 'cd.go.groovydsl:dsl:3.1.3-969'
 }
 
 sourceSets {

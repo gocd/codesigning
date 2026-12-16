@@ -94,24 +94,6 @@ GoCD.script {
               }
             }
 
-            job('update-go-plugins') {
-              elasticProfileId = 'ecs-gocd-dev-build'
-              tasks {
-                fetchArtifact {
-                  destination = 'codesigning'
-                  file = true
-                  job = 'dist'
-                  pipeline = 'installers/code-sign/PublishStableRelease'
-                  source = 'dist/meta/version.json'
-                  stage = 'dist'
-                }
-                bash {
-                  commandString = 'npm install && node lib/bump_go_plugins_version.js'
-                  workingDir = 'codesigning'
-                }
-              }
-            }
-
             job('update-installer-testing') {
               elasticProfileId = 'ecs-gocd-dev-build'
               tasks {

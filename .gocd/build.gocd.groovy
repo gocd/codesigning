@@ -119,7 +119,11 @@ GoCD.script {
                 add(fetchArtifactTask('deb'))
                 add(fetchArtifactTask('meta'))
                 bash {
-                  commandString = 'rake --trace deb:sign[${EXPERIMENTAL_DOWNLOAD_BUCKET}] deb:upload[${EXPERIMENTAL_DOWNLOAD_BUCKET}] prune_experimental_bucket_for_type[deb] apt:createrepo[${EXPERIMENTAL_DOWNLOAD_BUCKET}]'
+                  commandString = 'bundle install'
+                  workingDir = 'codesigning'
+                }
+                bash {
+                  commandString = 'bundle exec rake --trace deb:sign[${EXPERIMENTAL_DOWNLOAD_BUCKET}] deb:upload[${EXPERIMENTAL_DOWNLOAD_BUCKET}] prune_experimental_bucket_for_type[deb] apt:createrepo[${EXPERIMENTAL_DOWNLOAD_BUCKET}]'
                   workingDir = 'codesigning'
                 }
               }
@@ -414,7 +418,11 @@ GoCD.script {
                   destination = 'codesigning/src'
                 }
                 bash {
-                  commandString = 'rake --trace apt:createrepo[${STABLE_DOWNLOAD_BUCKET}]'
+                  commandString = 'bundle install'
+                  workingDir = 'codesigning'
+                }
+                bash {
+                  commandString = 'bundle exec rake --trace apt:createrepo[${STABLE_DOWNLOAD_BUCKET}]'
                   workingDir = 'codesigning'
                 }
               }
